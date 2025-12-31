@@ -1,0 +1,19 @@
+<canvas id="game"></canvas>
+<script>
+  FOREGROUND = "green"
+  BACKGROUND = "black"
+  WIDTH = 800
+  HEIGHT = 800
+  border = 40
+  console.log(game)
+  game.width = WIDTH
+  game.height = HEIGHT
+  const ctx = game.getContext("2d")
+  console.log(ctx)
+  ctx.fillStyle = "red"
+  ctx.fillRect(0,0,WIDTH,HEIGHT)
+  ctx.fillStyle = BACKGROUND
+  ctx.fillRect(border/2,border/2,WIDTH-border,HEIGHT-border)
+  ctx.fillStyle = FOREGROUND
+  ctx.fillRect(0, 0, 100, 100)
+</script>
