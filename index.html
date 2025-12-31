@@ -1,19 +1,39 @@
 <canvas id="game"></canvas>
-<script>
-  FOREGROUND = "green"
-  BACKGROUND = "black"
-  WIDTH = 800
-  HEIGHT = 800
-  border = 40
-  console.log(game)
-  game.width = WIDTH
-  game.height = HEIGHT
-  const ctx = game.getContext("2d")
-  console.log(ctx)
-  ctx.fillStyle = "red"
-  ctx.fillRect(0,0,WIDTH,HEIGHT)
-  ctx.fillStyle = BACKGROUND
-  ctx.fillRect(border/2,border/2,WIDTH-border,HEIGHT-border)
-  ctx.fillStyle = FOREGROUND
-  ctx.fillRect(0, 0, 100, 100)
+<script type="module">
+  const FOREGROUND = "green";
+  const BACKGROUND = "black";
+  const WIDTH = 800;
+  const HEIGHT = 800;
+  const FPS = 60;
+  const border = 40;
+
+  function sleep(time) {
+    return new Promise(resolve => setTimeout(resolve, time));
+  }
+
+  const game = document.getElementById("game");
+  game.width = WIDTH;
+  game.height = HEIGHT;
+  const ctx = game.getContext("2d");
+
+  function clear() {
+    ctx.fillStyle = "red";
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    ctx.fillStyle = BACKGROUND;
+    ctx.fillRect(border / 2, border / 2, WIDTH - border, HEIGHT - border);
+
+  }
+  function point(x, y) {
+    let s = 100
+    // 0 to width
+    // 0 to 1
+    x = x * WIDTH
+    y = y * HEIGHT
+    ctx.fillStyle = FOREGROUND;
+    ctx.fillRect(x - s / 2, y - s / 2, s, s)
+
+  }
+  clear()
+  point(0.5, 0.5)
 </script>
