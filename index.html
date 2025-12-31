@@ -24,16 +24,29 @@
     ctx.fillRect(border / 2, border / 2, WIDTH - border, HEIGHT - border);
 
   }
-  function point(x, y) {
+  function point({ x, y }) {
     let s = 100
     // 0 to width
     // 0 to 1
-    x = x * WIDTH
-    y = y * HEIGHT
+    x = (x + 1) * WIDTH / 2
+    y = (-y + 1) * HEIGHT / 2
     ctx.fillStyle = FOREGROUND;
     ctx.fillRect(x - s / 2, y - s / 2, s, s)
-
   }
-  clear()
-  point(0.5, 0.5)
+  function project({ x, y, z }) {
+    return {
+      x: x / z,
+      y: y / z
+    }
+  }
+  let z = 1
+  let dz = 1
+  function frame() {
+    z = z + dz
+    clear()
+    point(project({ x: -0.4, y: -1, z: z }))
+    setTimeout(frame, 10000 / FPS)
+  }
+  // frame()
+  setTimeout(frame, 10000 / FPS)
 </script>
