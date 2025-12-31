@@ -39,15 +39,41 @@
       y: y / z
     }
   }
+
+  function rotate({ x, y, z }, angle) {
+    return {
+      x: x * Math.cos(angle) + z * Math.sin(angle),
+      y: y,
+      z: z * Math.cos(angle) - x * Math.sin(angle),
+    }
+  }
+  const vs = [
+    { x: -0.4, y: -1, z: 0.5 },
+    { x: -0.4, y: 1, z: 0.5 },
+    { x: 0.4, y: -1, z: 0.5 },
+    { x: 0.4, y: 1, z: 0.5 },
+
+    { x: -0.4, y: -1, z: -0.5 },
+    { x: -0.4, y: 1, z: -0.5 },
+    { x: 0.4, y: -1, z: -0.5 },
+    { x: 0.4, y: 1, z: -0.5 },
+  ]
+
   let dz = 0
   const dt = 1 / FPS
+  let angle = 0
+
+  function translate_z({ x, y, z }, dz) {
+    return { x, y, z: z + dz }
+  }
+
   function frame() {
     dz += 1 * dt
+    angle += Math.PI * dt
     clear()
-    point(project({ x: -0.4, y: -1, z: 1 + dz }))
-    point(project({ x: -0.4, y: 1, z: 1 + dz }))
-    point(project({ x: 0.4, y: -1, z: 1 + dz }))
-    point(project({ x: 0.4, y: 1, z: 1 + dz }))
+    for (const v of vs) {
+      point(project(translate_z(rotate(v, angle), dz)))
+    }
     setTimeout(frame, 1000 / FPS)
   }
   // frame()
